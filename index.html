@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html data-wf-domain="jdgconstructions.com.au" data-wf-page="62a174c147d84376bf2cc897"
+  data-wf-site="61aec22468003436737a7077" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>JDG Constructions - Coffs Harbour Builder</title>
+  <meta
+    content="JDG Constructions is a luxury home builder based Coffs Harbour - servicing from Byron Bay to Port Macquarie. Building the finest architecturally designed homes."
+    name="description">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+
+  <!-- Fixed CSS link (corrected path) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Main Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+      background-color: #f8f8f8;
+    }
+
+    .circle-cursor {
+      pointer-events: none;
+    }
+
+    /* Navigation Styles */
+    .navigation-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 40px;
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-wrapper img {
+      height: 40px;
+      width: auto;
+    }
+
+    /* UPDATED: Two-line hamburger with animation */
+    .hamburger {
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      position: relative;
+      z-index: 1001;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hamburger-line {
+      width: 30px;
+      height: 2px;
+      background: #000;
+      margin: 4px 0;
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transform-origin: center;
+    }
+
+    .hamburger.active .hamburger-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger.active .hamburger-line:nth-child(2) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100vh;
+      background: #000;
+      z-index: 1000;
+      transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      padding: 100px 30px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-menu-link {
+      color: white;
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 400;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: color 0.3s ease;
+    }
+
+    .mobile-menu-link:hover {
+      color: #ccc;
+    }
+
+    /* UPDATED: Hero Section matching screenshot exactly */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 800px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Background image styling */
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 1;
+    }
+
+    /* Gradient overlay matching screenshot */
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom,
+          rgba(0, 0, 0, 0.2) 0%,
+          rgba(0, 0, 0, 0.4) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 0 40px;
+      text-align: center;
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* UPDATED: Hero text styling to exactly match screenshot */
+    .hero-text-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+    }
+
+    .title-1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(5rem, 12vw, 10rem);
+      font-weight: 400;
+      line-height: 0.85;
+      margin: 0;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: -3px;
+    }
+
+    .title-1 strong {
+      font-weight: 700;
+      color: #fff;
+      display: inline-block;
+    }
+
+    .light-text {
+      font-weight: 300;
+      opacity: 0.9;
+    }
+
+    /* Scroll Down Button */
+    .scroll-down-wrapper {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      text-align: center;
+    }
+
+    .scroll-down-indicator {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-down-line {
+      width: 1px;
+      height: 60px;
+      background: white;
+      animation: scrollDown 2s infinite;
+    }
+
+    @keyframes scrollDown {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      50% {
+        transform: translateY(20px);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Section Styles */
+    .section {
+      padding: 100px 40px;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grid-2-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .title-2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+    .subhead {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 30px;
+      background: #000;
+      color: white;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 500;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .arrow-button {
+      margin-left: 10px;
+      width: 20px;
+      height: 20px;
+    }
+
+    /* UPDATED: Projects Section with Image Slider */
+    .track {
+      background: #f5f5f5;
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Projects Slider Container */
+    .projects-slider-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      margin-top: 50px;
+    }
+
+    .projects-slider {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    .project-slide {
+      min-width: 100%;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+
+    .project-content {
+      position: relative;
+      overflow: hidden;
+      height: 500px;
+    }
+
+    .project-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-content:hover .project-photo {
+      transform: scale(1.05);
+    }
+
+    .project-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(255, 0, 0, 0.655) 0%, rgba(0, 0, 0, 0) 100%);
+      padding: 30px;
+      color: rgb(255, 255, 255);
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .project-content:hover .project-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .project-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      opacity: 0.8;
+    }
+
+    /* Slider Controls */
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+      gap: 20px;
+      animation: slide 2s infinite alternate;
+    }
+
+    .slider-button {
+      background: #000;
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      font-size: 20px;
+    }
+
+    .slider-button:hover {
+      background: #bf1b1b;
+      transform: scale(1.1);
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .slider-dot.active {
+      background: #000;
+      transform: scale(1.2);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .expertise-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 20px 0 10px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #000;
+      color: white;
+      padding: 80px 40px 40px;
+    }
+
+    .footer-gtid {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .social-wrapper-footer {
+      display: flex;
+      align-items: center;
+      color: white;
+      text-decoration: none;
+      margin-bottom: 15px;
+    }
+
+    .social-image-2 {
+      width: 20px;
+      margin-right: 10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .grid-2-columns {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-gtid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .navigation-wrapper {
+        padding: 20px;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .project-content {
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .title-1 {
+        font-size: clamp(4rem, 10vw, 7rem);
+        letter-spacing: -2px;
+      }
+
+      .hero {
+        min-height: 700px;
+      }
+
+      .hero-content {
+        padding: 0 20px;
+      }
+
+      .mobile-menu {
+        width: 100%;
+      }
+
+      .project-content {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title-1 {
+        font-size: clamp(3rem, 8vw, 5rem);
+        letter-spacing: -1px;
+      }
+
+      .project-content {
+        height: 300px;
+      }
+
+      .project-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Stroke Text Effect */
+    .stroke-line {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke-width: 2px;
+      -webkit-text-stroke-color: #fff;
+    }
+
+    /* Fixed broken resource references */
+    .jdg-logo {
+      max-width: 200px;
+      height: auto;
+    }
+
+    /* Body lock when menu is open */
+    body.menu-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="body-content">
+    <!-- Hidden headings for SEO -->
+    <div class="jdg-oox" style="display: none;">
+      <h1 class="h1-sil-heading">Luxury Custom Home Builder Coffs Harbour + Renovation</h1>
+      <h2 class="h2-sil-heading">Premium Bathroom + Kitchen Renovations Coffs Harbour</h2>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation-wrapper">
+      <div class="navigation">
+        <div class="logo-flex">
+          <a href="/" aria-current="page" class="logo-wrapper w-inline-block w--current">
+            <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\qO8GewIb5EWA.png"
+              alt="JDG Custom Home Builder Coffs Harbour" class="jdg-logo dark">
+          </a>
+        </div>
+        <div class="second-part">
+          <!-- UPDATED: Two-line hamburger button -->
+          <button class="hamburger" id="hamburger">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-links">
+        <a href="/" class="mobile-menu-link">Home</a>
+        <a href="/about-luxury-home-builder-coffs-harbour" class="mobile-menu-link">About</a>
+        <a href="/services-jdg-coffs-harbour-luxury-home-builder" class="mobile-menu-link">Services</a>
+        <a href="/projects-menu-jdg-constructions" class="mobile-menu-link">Projects</a>
+        <a href="/articles-menu-builder-coffs-harbour" class="mobile-menu-link">Articles</a>
+        <a href="/suppliers-jdg-constructions-coffs-harbour-luxury-home-builder" class="mobile-menu-link">Suppliers</a>
+        <a href="/gallery-jdg-constructions-coffs-harbour-premium-builder" class="mobile-menu-link">Gallery</a>
+        <a href="/contact-luxury-home-builder-premium-renovations-coffs-harbour" class="mobile-menu-link">Contact</a>
+      </div>
+      <div style="margin-top: auto; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <div style="color: #ccc; margin-bottom: 15px; font-size: 14px;">Contact Us</div>
+        <div style="color: white; margin-bottom: 10px;">0401 042 029</div>
+        <div style="color: white; margin-bottom: 20px;">info@jdgconstructions.com</div>
+      </div>
+    </div>
+
+    <!-- UPDATED: Hero Section matching screenshot exactly -->
+    <div class="hero">
+      <!-- Background Image Container -->
+      <div class="hero-background"></div>
+
+      <!-- Dark Overlay -->
+      <div class="hero-overlay"></div>
+
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-grid">
+          <div class="hero-text-container">
+            <h4 class="title-1" style="color: #ffffff;">We <strong>build</strong></h4>
+            <h3 class="title-1" style="color: #fff4f4;"><strong>great</strong> homes.</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Down -->
+      <div class="scroll-down-wrapper">
+        <a href="#Down" class="scroll-down-indicator">
+          <span>SCROLL</span>
+          <div class="scroll-down-line"></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="Down" class="section">
+      <div class="container">
+        <div class="grid-2-columns">
+          <div class="flex-wrapper">
+            <div class="heading-main all-pages _1">
+              <h3 class="title-2 light smaller">Dedication, experience and a <strong>passion</strong> for
+                perfection.<br></h3>
+            </div>
+            <div class="margin-60px make-30px">
+              <p class="subhead _80">At JDG Constructions, our focus is on YOU and what YOU want to achieve. We pride
+                ourselves on forging strong, lasting relationships, which help us to continue to thrive and develop.
+                <br><br>Our desire to work closely with those who share the same vision and values is why many of our
+                clients have a multiple project history. Exceeding client expectations has resulted in continual repeat
+                business within the local area, which means we are building a foundation not only for our business but
+                also for our community.
+              </p>
+              <div class="margin-30px">
+                <div class="button-flex">
+                  <a href="/about-luxury-home-builder-coffs-harbour" class="button w-inline-block">
+                    <div>Read More</div>
+                    <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\SwG91NGBxOrS.svg" alt="black menu arrow"
+                      class="arrow-button">
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="photo-animation _2">
+              <img
+                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                loading="eager" alt="Premium Home Builders" class="photo-main" style="width:100%; height:auto;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPDATED: Projects Section with Slider -->
+    <div class="section track" style="background:#0c0c0cec;">
+      <div class="container">
+        <div class="max-w-flex">
+          <div class="heading-main all-pages _1">
+            
+            <h3 class="title-2" style="color: #f5f5f5; text-align: center;">Projects.<br></h3>
+          </div>
+        </div>
+
+        <!-- Projects Slider -->
+        <div class="projects-slider-container">
+          <div class="projects-slider" id="projectsSlider">
+            <!-- Project Slide 1 -->
+            <div class="project-slide">
+              <div class="project-content">
+                <img
+                  src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\6204419d0cc24ff2e6fdc460_9 Sapphire Cres_069.jpg"
+                  alt="Modern Luxury Home" class="project-photo">
+                <div class="project-info">
+                  <h3 class="project-title">Condons Road, Sandy Beach</h3>
+                  <div class="project-number">#1</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Slide 2 -->
+            <div class="project-slide">
+              <div class="project-content">
+                <img
+                  src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                  alt="Contemporary Architecture" class="project-photo">
+                <div class="project-info">
+                  <h3 class="project-title">Sapphire Crescent Renovation</h3>
+                  <div class="project-number">#2</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Slide 3 -->
+            <div class="project-slide">
+              <div class="project-content">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                  alt="Ocean Front Residence" class="project-photo">
+                <div class="project-info">
+                  <h3 class="project-title">18 Ocean Front Drive</h3>
+                  <div class="project-number">#3</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Slide 4 -->
+            <div class="project-slide">
+              <div class="project-content">
+                <img
+                  src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                  alt="Luxury Beach House" class="project-photo">
+                <div class="project-info">
+                  <h3 class="project-title">15 Ocean Front Drive</h3>
+                  <div class="project-number">#4</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Slide 5 -->
+            <div class="project-slide">
+              <div class="project-content">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                  alt="Buchanans Road Project" class="project-photo">
+                <div class="project-info">
+                  <h3 class="project-title">Buchanans Road</h3>
+                  <div class="project-number">#5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="slider-controls">
+            <button class="slider-button" id="prevBtn">←</button>
+            <div class="slider-dots" id="sliderDots">
+              <!-- Dots will be generated by JavaScript -->
+            </div>
+            <button class="slider-button" id="nextBtn">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="section">
+      <div class="container">
+        <div class="grid-2-columns reverse">
+          <div>
+            <div class="photo-animation _2">
+              <img
+                src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\0ruWmspB2WKC.jpeg"
+                loading="eager" alt="Construction Details" class="photo-main" style="width:100%; height:auto;">
+            </div>
+          </div>
+          <div>
+            <div class="flex-wrapper">
+              <div class="heading-main all-pages _2">
+                <h3 class="title-2"><span class="light-text">We</span> excel <span class="light-text">in.</span><br>
+                </h3>
+              </div>
+            </div>
+            <div class="margin-60px">
+              <div class="services-grid">
+                <div>
+                  <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\ZvyjZl8IgBFX.png" style="width:25%;height:25%;">
+                  <h3 class="expertise-title">The Details</h3>
+                  <div class="margin-20px">
+                    <p>Luxury Finishes</p>
+                    <p>Fastidious Level of Detail</p>
+                    <p>Your build is our build</p>
+                  </div>
+                </div>
+                <div>
+                  <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\mGfzI5N9wlBz.png" style="width:25%;height:25%;">
+                  <h3 class="expertise-title">Open Communication</h3>
+                  <div class="margin-20px">
+                    <p>Continual Updates</p>
+                    <p>Transparency</p>
+                    <p>Reliability</p>
+                  </div>
+                </div>
+                <div>
+                  <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\eA6cBRmb2sJm.png"
+                    style="width:25%;height:25%;">
+                  <h3 class="expertise-title">Courteous Trades</h3>
+                  <div class="margin-20px">
+                    <p>Polite</p>
+                    <p>Respectful</p>
+                    <p>On Time</p>
+                  </div>
+                </div>
+                <div>
+                  <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\er8TLagrGq0m.png"
+                    style="width:25%;height:25%;">
+                  <h3 class="expertise-title">Exceeding Expectations</h3>
+                  <div class="margin-20px">
+                    <p>Striving for Perfection</p>
+                    <p>Following Through</p>
+                    <p>Closing Loops</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="section" style="background:#000; color:white;">
+      <div class="container grid">
+        <div class="max-w-flex left make-center">
+          
+          <div class="heading-main all-pages _2">
+              
+            <h3 class="title-2 biger white">Do you have a<strong class="white"><br>project</strong> to discuss<span
+                class="light-text">?</span><br></h3>
+                  <img
+                    src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\61aee3ce263155596a4706a6_castellated-timber-1100px.jpg">
+          </div>
+        </div>
+        <div>
+          <a href="/contact-luxury-home-builder-premium-renovations-coffs-harbour" class="button"
+            style="background:white; color:black;">
+            <div>Let's Chat</div>
+            <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\PIiwwcLR1AVc.svg" alt="white arrow" class="arrow-button x2">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="section footer">
+      <div class="container footer">
+        <div class="footer-gtid">
+          <div>
+            <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\5IHzbTxnsoVd.png" alt="JDG Constructions Logo" width="200px" height="100px"
+              class="logo-footer">
+          </div>
+          <div>
+            <p class="subhead white right">We build great homes. Based in Coffs Harbour, building between Byron Bay and
+              Port Macquarie.</p>
+          </div>
+          <div>
+            <a href="https://www.instagram.com/jdg_constructions/" target="_blank" class="social-wrapper-footer">
+              <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\AVvqfUXNo8y5.svg" height="30px" width="30px">
+              <div style="color:white;">Instagram</div>
+            </a>
+            <a href="https://www.facebook.com/JDGConstructions" target="_blank" class="social-wrapper-footer">
+              <img src="C:\Users\Hp\Downloads\jdgconstructions-com-au\T5AwKi4NfamR.com\61aec22468003436737a7077\o5WhIofqgb5O.svg" height="30px" width="30px">
+              <div style="color:white;">Facebook</div>
+            </a>
+          </div>
+        </div>
+        <div class="margin-30px right-justify">
+          <div class="copyright" style="color:#999;">© JDG Constructions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed JavaScript references -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Mobile Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const body = document.body;
+
+    function toggleMenu() {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      menuOverlay.classList.toggle('active');
+      body.classList.toggle('menu-open');
+    }
+
+    // Toggle menu when clicking hamburger
+    hamburger.addEventListener('click', toggleMenu);
+
+    // Close menu when clicking overlay
+    menuOverlay.addEventListener('click', toggleMenu);
+
+    // Close menu when clicking a menu link
+    const menuLinks = document.querySelectorAll('.mobile-menu-link');
+    menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenu.classList.contains('active')) {
+          toggleMenu();
+        }
+      });
+    });
+
+    // Close menu with escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+        toggleMenu();
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          // Close mobile menu if open
+          if (mobileMenu.classList.contains('active')) {
+            toggleMenu();
+          }
+
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Add scroll effect to navigation
+    window.addEventListener('scroll', () => {
+      const navigation = document.querySelector('.navigation-wrapper');
+      if (window.scrollY > 100) {
+        navigation.style.background = 'rgba(255, 255, 255, 0.95)';
+        navigation.style.backdropFilter = 'blur(10px)';
+        navigation.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+      } else {
+        navigation.style.background = 'transparent';
+        navigation.style.backdropFilter = 'none';
+        navigation.style.boxShadow = 'none';
+      }
+    });
+
+    // Projects Slider Functionality
+    const projectsSlider = document.getElementById('projectsSlider');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const sliderDots = document.getElementById('sliderDots');
+
+    let currentSlide = 0;
+    const totalSlides = document.querySelectorAll('.project-slide').length;
+
+    // Create dots
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('slider-dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      sliderDots.appendChild(dot);
+    }
+
+    function updateSlider() {
+      projectsSlider.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      // Update active dot
+      document.querySelectorAll('.slider-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function goToSlide(slideIndex) {
+      currentSlide = slideIndex;
+      updateSlider();
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    // Event listeners for slider buttons
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // Auto slide every 5 seconds
+    let slideInterval = setInterval(nextSlide, 5000);
+
+    // Pause auto-slide on hover
+    projectsSlider.addEventListener('mouseenter', () => {
+      clearInterval(slideInterval);
+    });
+
+    projectsSlider.addEventListener('mouseleave', () => {
+      slideInterval = setInterval(nextSlide, 5000);
+    });
+
+    // Touch/swipe support for mobile
+    let startX = 0;
+    let endX = 0;
+
+    projectsSlider.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    projectsSlider.addEventListener('touchend', (e) => {
+      endX = e.changedTouches[0].clientX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+
+      if (startX - endX > swipeThreshold) {
+        // Swipe left - next slide
+        nextSlide();
+      } else if (endX - startX > swipeThreshold) {
+        // Swipe right - previous slide
+        prevSlide();
+      }
+    }
+  </script>
+</body>
+
+</html>
